@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Canton Handyman & Handyman Services — Canton, Ohio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1A2E44;--dark-navy:#0F1E2E;--mid-navy:#243D56;--orange:#F07030;--dark-orange:#D05E20;--light-orange:#FFF4EE;--white:#FFFFFF;--off:#F8F9FA;--cream:#FFFCF9;--text:#1A2E44;--mid:#5A7080;--border:rgba(26,46,68,0.1);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:'Poppins',sans-serif;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--dark-navy);display:flex;align-items:center;justify-content:space-between;padding:0 56px;height:68px;}
+.nl{font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:800;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:10px;}
+.nl-icon{background:var(--orange);width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center;}
+.nav-links a{font-size:0.75rem;font-weight:600;letter-spacing:1px;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--orange);}
+.nc{background:var(--orange)!important;color:var(--white)!important;padding:10px 24px;border-radius:8px;font-weight:700!important;}
+
+.hero{min-height:100vh;padding-top:68px;background:var(--navy);display:flex;align-items:center;position:relative;overflow:hidden;}
+/* Tool pattern bg */
+.hero-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,0.015) 40px,rgba(255,255,255,0.015) 41px),repeating-linear-gradient(-45deg,transparent,transparent 40px,rgba(255,255,255,0.015) 40px,rgba(255,255,255,0.015) 41px);pointer-events:none;}
+.hero-glow{position:absolute;right:-100px;bottom:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(240,112,48,0.12) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 56px;display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:center;width:100%;}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(240,112,48,0.15);border:1px solid rgba(240,112,48,0.4);color:var(--orange);font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;border-radius:100px;margin-bottom:24px;width:fit-content;opacity:0;animation:fu 0.5s 0.1s forwards;}
+h1{font-size:clamp(3rem,6vw,6rem);font-weight:800;line-height:1.0;color:var(--white);margin-bottom:16px;opacity:0;animation:fu 0.5s 0.2s forwards;}
+h1 span{color:var(--orange);}
+.sub{font-size:1rem;font-weight:400;color:rgba(255,255,255,0.55);margin-bottom:32px;opacity:0;animation:fu 0.5s 0.32s forwards;}
+.desc{font-size:0.95rem;font-weight:300;line-height:1.85;color:rgba(255,255,255,0.65);max-width:460px;margin-bottom:48px;opacity:0;animation:fu 0.5s 0.44s forwards;}
+.btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fu 0.5s 0.56s forwards;}
+.bo{display:inline-block;background:var(--orange);color:var(--white);font-size:0.85rem;font-weight:700;letter-spacing:0.5px;text-decoration:none;padding:15px 36px;border-radius:8px;transition:background 0.2s,transform 0.2s;}
+.bo:hover{background:var(--dark-orange);transform:translateY(-2px);}
+.bw{display:inline-block;background:transparent;color:rgba(255,255,255,0.7);font-size:0.85rem;font-weight:600;letter-spacing:0.5px;text-decoration:none;padding:15px 36px;border:1px solid rgba(255,255,255,0.2);border-radius:8px;transition:border-color 0.2s,color 0.2s;}
+.bw:hover{border-color:var(--orange);color:var(--orange);}
+
+.hero-right{opacity:0;animation:fi 0.8s 0.4s forwards;}
+.craig-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:40px 36px;}
+.cc-top{display:flex;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,0.1);}
+.cc-icon{width:60px;height:60px;background:var(--orange);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;}
+.cc-name{font-size:1.1rem;font-weight:700;color:var(--white);}
+.cc-title{font-size:0.75rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:3px;}
+.stats-mini{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:24px;}
+.sm{background:rgba(255,255,255,0.05);padding:18px 16px;text-align:center;border-radius:4px;}
+.smn{font-size:1.6rem;font-weight:800;color:var(--orange);}
+.sml{font-size:0.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-top:4px;}
+.avail{background:rgba(240,112,48,0.1);border:1px solid rgba(240,112,48,0.3);border-radius:8px;padding:14px 18px;display:flex;align-items:center;gap:10px;}
+.pdot{width:10px;height:10px;background:var(--orange);border-radius:50%;flex-shrink:0;animation:pulse 1.5s ease-in-out infinite;}
+.avail-text{font-size:0.75rem;font-weight:700;letter-spacing:1px;color:var(--orange);}
+
+.bar{background:var(--orange);padding:14px 56px;overflow:hidden;}
+.bt{display:inline-flex;white-space:nowrap;animation:tick 24s linear infinite;}
+.bi{font-size:0.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);padding:0 28px;}
+.bsep{opacity:0.4;}
+
+.services{padding:100px 56px;background:var(--off);}
+.si{max-width:1200px;margin:0 auto;}
+.sk{font-size:0.72rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;}
+.sh{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:var(--navy);margin-bottom:56px;line-height:1.1;}
+.sh span{color:var(--orange);}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.sc{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:36px 30px;transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;}
+.sc:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(26,46,68,0.08);border-color:rgba(240,112,48,0.3);}
+.si2{font-size:2.5rem;margin-bottom:16px;display:block;}
+.sn{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:8px;}
+.sd{font-size:0.87rem;font-weight:300;line-height:1.75;color:var(--mid);}
+
+.about{background:var(--navy);padding:100px 56px;}
+.ai{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.al .sk{color:rgba(255,255,255,0.35);}
+.al .sh{color:var(--white);margin-bottom:24px;}
+.at{font-size:0.93rem;font-weight:300;line-height:1.9;color:rgba(255,255,255,0.65);margin-bottom:40px;}
+.promise-list{display:flex;flex-direction:column;gap:14px;margin-bottom:40px;}
+.pl{display:flex;align-items:center;gap:12px;padding:14px 18px;background:rgba(255,255,255,0.06);border-radius:8px;}
+.pl-check{width:28px;height:28px;background:rgba(240,112,48,0.15);border:1px solid var(--orange);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--orange);font-weight:700;flex-shrink:0;}
+.pl-text{font-size:0.88rem;font-weight:600;color:rgba(255,255,255,0.8);}
+.rvs{display:flex;flex-direction:column;gap:16px;}
+.rv{background:var(--mid-navy);border-radius:12px;padding:26px 32px;border-top:3px solid var(--orange);}
+.rs{color:var(--orange);font-size:0.85rem;letter-spacing:2px;margin-bottom:10px;}
+.rt{font-size:0.87rem;font-weight:300;font-style:italic;line-height:1.75;color:rgba(255,255,255,0.8);margin-bottom:10px;}
+.ra{font-size:0.7rem;font-weight:700;letter-spacing:2px;color:rgba(240,112,48,0.7);}
+
+.hours{padding:100px 56px;background:var(--light-orange);}
+.hi{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+.hr{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(26,46,68,0.1);}
+.hd{font-size:0.75rem;font-weight:600;letter-spacing:1px;color:var(--mid);}
+.ht{font-size:0.9rem;font-weight:700;color:var(--navy);}
+.ht.op{color:var(--orange);}
+.cb{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:20px 24px;margin-bottom:10px;display:flex;align-items:center;gap:14px;}
+.cb-i{font-size:1.2rem;}
+.cl2{font-size:0.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:4px;}
+.cv{font-size:0.95rem;font-weight:700;color:var(--navy);}
+.cv a{color:inherit;text-decoration:none;}
+.cv a:hover{color:var(--orange);}
+
+.cta{background:var(--dark-navy);padding:90px 56px;text-align:center;position:relative;overflow:hidden;}
+.cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(240,112,48,0.08) 0%,transparent 70%);pointer-events:none;}
+.cp{font-size:0.72rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--orange);margin-bottom:16px;position:relative;z-index:1;}
+.ch{font-size:clamp(2.5rem,5vw,5rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:14px;position:relative;z-index:1;}
+.ch span{color:var(--orange);}
+.cs{font-size:0.95rem;font-weight:300;color:rgba(255,255,255,0.5);margin-bottom:40px;position:relative;z-index:1;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.8;}
+
+footer{background:var(--dark-navy);border-top:1px solid rgba(240,112,48,0.15);padding:32px 56px;display:flex;align-items:center;justify-content:space-between;}
+.fl{font-size:1rem;font-weight:800;color:var(--white);display:flex;align-items:center;gap:10px;}
+.fl-icon{background:var(--orange);width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;}
+.fc{font-size:0.72rem;color:rgba(255,255,255,0.2);letter-spacing:1px;}
+.fa{font-size:0.8rem;color:rgba(255,255,255,0.3);text-align:right;line-height:1.7;font-weight:300;}
+@keyframes fu{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fi{from{opacity:0;}to{opacity:1;}}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.3);}}
+@media(max-width:900px){nav{padding:0 20px;}.nav-links{display:none;}.hero-inner{grid-template-columns:1fr;padding:40px 20px;}.hero-right{display:none;}.bar{padding:12px 20px;}.services,.about,.hours,.cta{padding:80px 20px;}.sg{grid-template-columns:1fr;}.ai{grid-template-columns:1fr;}.hi{grid-template-columns:1fr;}footer{flex-direction:column;gap:14px;text-align:center;padding:28px 20px;}.fa{text-align:center;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="nl"><div class="nl-icon">🔧</div> Canton Handyman</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About Craig</a></li>
+    <li><a href="#hours">Contact</a></li>
+    <li><a href="tel:3308095034" class="nc">Call Now</a></li>
+  </ul>
+</nav>
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="pill">🔧 Canton, Ohio · Available 24/7</div>
+      <h1>Fix It Right.<br><span>First Time.</span></h1>
+      <p class="sub">5.0 Stars · Canton's Most Trusted Handyman</p>
+      <p class="desc">Canton Handyman & Handyman Services handles the projects you've been putting off — done professionally, priced fairly, and completed on time. Craig responds fast, shows up when he says he will, and leaves the job site clean.</p>
+      <div class="btns">
+        <a href="tel:3308095034" class="bo">🔧 Call: (330) 809-5034</a>
+        <a href="#services" class="bw">Our Services →</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="craig-card">
+        <div class="cc-top">
+          <div class="cc-icon">🔧</div>
+          <div>
+            <div class="cc-name">Craig</div>
+            <div class="cc-title">Owner & Lead Handyman</div>
+          </div>
+        </div>
+        <div class="stats-mini">
+          <div class="sm"><div class="smn">5.0</div><div class="sml">Stars</div></div>
+          <div class="sm"><div class="smn">24/7</div><div class="sml">Available</div></div>
+          <div class="sm"><div class="smn">Fast</div><div class="sml">Response</div></div>
+          <div class="sm"><div class="smn">Fair</div><div class="sml">Pricing</div></div>
+        </div>
+        <div class="avail">
+          <div class="pdot"></div>
+          <div class="avail-text">Available Now · Call or Text</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="bar">
+  <div class="bt">
+    <span class="bi">Drywall <span class="bsep">•</span></span><span class="bi">Plumbing Fixes <span class="bsep">•</span></span><span class="bi">Bathroom Remodels <span class="bsep">•</span></span><span class="bi">Painting <span class="bsep">•</span></span><span class="bi">Accessibility Mods <span class="bsep">•</span></span><span class="bi">Home Repairs <span class="bsep">•</span></span><span class="bi">Canton Ohio <span class="bsep">•</span></span>
+    <span class="bi">Drywall <span class="bsep">•</span></span><span class="bi">Plumbing Fixes <span class="bsep">•</span></span><span class="bi">Bathroom Remodels <span class="bsep">•</span></span><span class="bi">Painting <span class="bsep">•</span></span><span class="bi">Accessibility Mods <span class="bsep">•</span></span><span class="bi">Home Repairs <span class="bsep">•</span></span><span class="bi">Canton Ohio <span class="bsep">•</span></span>
+  </div>
+</div>
+<section class="services" id="services">
+  <div class="si">
+    <div class="sk">What We Fix</div>
+    <h2 class="sh">No Job Too <span>Big or Small.</span></h2>
+    <div class="sg">
+      <div class="sc"><span class="si2">🧱</span><div class="sn">Drywall Repair</div><p class="sd">Holes, water damage, cracks, textured walls — Craig repairs and finishes drywall to a seamless, paint-ready result.</p></div>
+      <div class="sc"><span class="si2">🚿</span><div class="sn">Bathroom Projects</div><p class="sd">Vanity installs, shower additions, grab bar installation — full bathroom improvements done correctly from start to finish.</p></div>
+      <div class="sc"><span class="si2">🔩</span><div class="sn">Plumbing Fixes</div><p class="sd">Faucet replacement, shut-off valves, leaks, and basic plumbing repairs handled without the plumber markup.</p></div>
+      <div class="sc"><span class="si2">🎨</span><div class="sn">Painting & Prep</div><p class="sd">Interior painting, trim work, wallpaper removal — prep done right so the finished product looks clean and professional.</p></div>
+      <div class="sc"><span class="si2">♿</span><div class="sn">Accessibility Mods</div><p class="sd">Grab bars, handrails, higher toilets, threshold ramps — making homes safer and more accessible for family members who need it.</p></div>
+      <div class="sc"><span class="si2">🏠</span><div class="sn">General Home Repair</div><p class="sd">If something in your home is broken, loose, leaking, or just not working — Craig can handle it. Call and describe the job.</p></div>
+    </div>
+  </div>
+</section>
+<section class="about" id="about">
+  <div class="ai">
+    <div class="al">
+      <div class="sk">About Craig</div>
+      <h2 class="sh">Your Neighbor's <span>Favorite Handyman.</span></h2>
+      <p class="at">Craig from Canton Handyman is the kind of contractor Canton has been looking for — responsive, honest, skilled in every trade, and actually shows up. He's handled full apartment renovations managed from across the country, urgent bathroom completions for home sales, and everything in between. Whatever the job, Craig gets it done right.</p>
+      <div class="promise-list">
+        <div class="pl"><div class="pl-check">✓</div><div class="pl-text">Responds quickly — often same day</div></div>
+        <div class="pl"><div class="pl-check">✓</div><div class="pl-text">Fair, honest pricing — no surprises</div></div>
+        <div class="pl"><div class="pl-check">✓</div><div class="pl-text">Knowledgeable in every trade</div></div>
+        <div class="pl"><div class="pl-check">✓</div><div class="pl-text">Cleans up completely when done</div></div>
+      </div>
+      <a href="tel:3308095034" class="bo">🔧 Call Craig: (330) 809-5034</a>
+    </div>
+    <div class="rvs">
+      <div class="rv"><div class="rs">★★★★★</div><p class="rt">"Craig was consistently prompt in his responses and kept me informed at every stage. Despite managing the project from across the country, it was completed to a high standard. The attention to detail exceeded expectations."</p><div class="ra">— Verified Google Review</div></div>
+      <div class="rv"><div class="rs">★★★★★</div><p class="rt">"I needed drywall repaired, molding added, wallpaper removed and everything painted. Craig did a great job — quality work done professionally at a fair and honest price. More than satisfied."</p><div class="ra">— Verified Google Review</div></div>
+      <div class="rv"><div class="rs">★★★★★</div><p class="rt">"They accepted the job, started immediately, and worked diligently — finishing in time for the home appraisal. Craig was knowledgeable in every aspect: plumber, carpenter, everything. Outstanding."</p><div class="ra">— Verified Google Review</div></div>
+    </div>
+  </div>
+</section>
+<section class="hours" id="hours">
+  <div class="hi">
+    <div>
+      <div class="sk">Availability</div>
+      <h2 class="sh" style="margin-bottom:32px;">Hours &<br><span>Contact</span></h2>
+      <div class="hr"><span class="hd">Monday</span><span class="ht op">Available 24 Hours</span></div>
+      <div class="hr"><span class="hd">Tuesday</span><span class="ht op">Available 24 Hours</span></div>
+      <div class="hr"><span class="hd">Wednesday</span><span class="ht op">Available 24 Hours</span></div>
+      <div class="hr"><span class="hd">Thursday</span><span class="ht op">Available 24 Hours</span></div>
+      <div class="hr"><span class="hd">Friday</span><span class="ht op">Available 24 Hours</span></div>
+      <div class="hr"><span class="hd">Saturday</span><span class="ht op">Available 24 Hours</span></div>
+      <div class="hr"><span class="hd">Sunday</span><span class="ht op">Available 24 Hours</span></div>
+    </div>
+    <div>
+      <div class="sk">Get in Touch</div>
+      <h2 class="sh" style="margin-bottom:32px;">Call or <span>Text Craig</span></h2>
+      <div class="cb"><div class="cb-i">📞</div><div><div class="cl2">Phone / Text</div><div class="cv"><a href="tel:3308095034">(330) 809-5034</a></div></div></div>
+      <div class="cb"><div class="cb-i">📍</div><div><div class="cl2">Service Area</div><div class="cv">Canton, Ohio & Surrounding Areas</div></div></div>
+      <div class="cb"><div class="cb-i">⭐</div><div><div class="cl2">Google Rating</div><div class="cv">5.0 Stars · All 5-Star Reviews</div></div></div>
+      <a href="tel:3308095034" class="bo" style="display:block;text-align:center;margin-top:12px;">🔧 Call Craig Now →</a>
+    </div>
+  </div>
+</section>
+<section class="cta">
+  <div class="cp">Available 24/7 · Canton, Ohio</div>
+  <h2 class="ch">Stop Putting It Off.<br><span>Call Craig.</span></h2>
+  <p class="cs">Whatever needs fixing in your home — Craig handles it right, at a fair price, without the runaround.</p>
+  <a href="tel:3308095034" class="bo" style="font-size:1rem;padding:18px 48px;">🔧 (330) 809-5034</a>
+</section>
+<footer>
+  <div class="fl"><div class="fl-icon">🔧</div> Canton Handyman</div>
+  <div class="fc">© 2026 · Canton, Ohio</div>
+  <div class="fa">Canton, OH<br>& Surrounding Areas</div>
+</footer>
+</body>
+</html>
